@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ROTABO – szlifierki i maszyny pomiarowe KAPP NILES</title>
+<meta name="description" content="ROTABO, wyłączny przedstawiciel KAPP NILES w Polsce. Szlifierki do uzębień i profili, maszyny pomiarowe i narzędzia.">
+<link rel="preload" href="fonts/source-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+
+<header id="gora">
+  <div class="in">
+    <a class="logo" href="#gora" data-logo><img src="img/logo.png" alt="ROTABO" width="763" height="186"></a>
+    <p class="rep">Wyłączny przedstawiciel KAPP NILES w Polsce</p>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Główna">
+      <a href="#dobor">Dobór maszyny</a>
+      <a href="#maszyny">Maszyny</a>
+      <a href="#pomiar">Technika pomiarowa</a>
+      <a href="#narzedzia">Narzędzia</a>
+      <a href="#technologia">Technologia</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="tresc">
+  <section class="hero" aria-roledescription="karuzela" aria-label="Wyróżnione maszyny">
+    <div id="slides" tabindex="0"></div>
+    <button class="arr l" id="prev" aria-label="Poprzedni slajd"></button>
+    <button class="arr r" id="next" aria-label="Następny slajd"></button>
+    <div id="dots"></div>
+  </section>
+
+  <section class="intro in">
+    <h1>Precyzja w ruchu</h1>
+    <p>ROTABO dostarcza polskim zakładom szlifierki do uzębień i profili, maszyny pomiarowe oraz narzędzia KAPP NILES.</p>
+    <div class="tiles">
+      <a href="#maszyny"><img src="img/kng350.png" alt=""><b>Maszyny</b><span>Od modelu podstawowego po maszynę specjalną</span></a>
+      <a href="#pomiar"><img src="img/knm4x.png" alt=""><b>Technika pomiarowa</b><span>Kontrola uzębień do 6000 mm średnicy</span></a>
+      <a href="#narzedzia"><img src="img/narzedzia/cbnschnecke.png" alt=""><b>Narzędzia</b><span>Ściernice i obciągacze do konkretnej obróbki</span></a>
+    </div>
+  </section>
+
+  <section class="dobor in" id="dobor">
+    <h2>Dobierz maszynę do detalu</h2>
+    <p>Wybierz, co szlifujesz. Pokażemy maszyny, które się do tego nadają.</p>
+    <div class="parts-wrap">
+      <button class="arr l" id="pl" aria-label="Przewiń detale w lewo"></button>
+      <div id="parts" role="group" aria-label="Detale"></div>
+      <button class="arr r" id="pr" aria-label="Przewiń detale w prawo"></button>
+    </div>
+    <div id="wynik" aria-live="polite"></div>
+  </section>
+
+  <section class="branze">
+    <h2 class="in">Rozwiązania dla branż</h2>
+    <div class="bg" id="branze"></div>
+  </section>
+
+  <section class="kat in" id="maszyny">
+    <h2>Maszyny</h2>
+    <div class="filtr" id="filtr" role="group" aria-label="Rodzaj maszyny"></div>
+    <div id="lista"></div>
+  </section>
+
+  <section class="pomiar" id="pomiar">
+    <img src="img/helical.jpg" alt="Sonda mierzy koło o zębach skośnych na maszynie KNM 2X" loading="lazy">
+    <div>
+      <h2>Technika pomiarowa</h2>
+      <p>Maszyny KNM sprawdzają uzębienia, narzędzia i detale obrotowe zaraz po szlifowaniu. Wynik widać na ekranie jeszcze w trakcie pomiaru.</p>
+      <ul>
+        <li><b>Granit i łożyska powietrzne.</b> Stabilna geometria mimo zmian temperatury.</li>
+        <li><b>Bez fundamentu.</b> Izolacja drgań pozwala ustawić maszynę na hali.</li>
+        <li><b>KN inspect.</b> Program prowadzi operatora przez wprowadzanie danych i ocenę według norm.</li>
+      </ul>
+      <button class="btn" data-f="pomiar">Zobacz maszyny pomiarowe</button>
+    </div>
+  </section>
+
+  <section class="repow in">
+    <img src="img/repower.jpg" alt="Zmodernizowana maszyna pomiarowa" loading="lazy">
+    <div>
+      <h2>Masz starszą maszynę pomiarową?</h2>
+      <p>Repowered to remont generalny. KAPP NILES wymienia zespoły wszystkich osi liniowych i elektronikę, odnawia stół obrotowy i instaluje nowe oprogramowanie. Według producenta kosztuje to około połowy ceny nowej maszyny.</p>
+      <a class="btn" data-mail="Modernizacja maszyny pomiarowej" href="#kontakt">Zapytaj o modernizację</a>
+    </div>
+  </section>
+
+  <section class="narz" id="narzedzia">
+    <div class="in">
+      <h2>Narzędzia</h2>
+      <p>Pasują do maszyn KAPP NILES oraz do maszyn innych znanych producentów.</p>
+      <div id="tools"></div>
+    </div>
+  </section>
+
+  <section class="tech in" id="technologia">
+    <h2>Technologia</h2>
+    <p>Metody, które rozwiązują konkretne problemy przy obróbce uzębień.</p>
+    <div id="tech"></div>
+  </section>
+
+  <section class="cyfr" id="cyfrowe">
+    <div class="in">
+      <div>
+        <h2>Rozwiązania cyfrowe</h2>
+        <p>Maszyna łączy się z siecią zakładu, pilnuje jakości i ostrzega przed awarią.</p>
+        <img src="img/technologia/d-proc.png" alt="Szlifierka z podłączoną kontrolą procesu" loading="lazy">
+      </div>
+      <div id="cyf"></div>
+    </div>
+  </section>
+
+  <section class="kontakt" id="kontakt">
+    <div class="in">
+      <div>
+        <h2>Kontakt</h2>
+        <p class="kto" data-t="osoba">Szymon Ratajczak</p>
+        <p>ROTABO, wyłączny przedstawiciel KAPP NILES w Polsce</p>
+      </div>
+      <dl>
+        <dt>Telefon</dt><dd><a data-tel href="tel:+48607080701">607 080 701</a></dd>
+        <dt>E-mail</dt><dd><a data-email data-mail="" href="mailto:szymon.ratajczak@rotabo.pl">szymon.ratajczak@rotabo.pl</a></dd>
+        <dt>NIP</dt><dd data-t="nip">698-166-10-39</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <a class="logo" href="#gora" data-logo><img src="img/logo.png" alt="ROTABO" width="763" height="186"></a>
+    <p>Zdjęcia i dane techniczne: KAPP NILES. Dane mogą się zmienić, aktualne podamy w ofercie.</p>
+    <a href="#gora">Do góry</a>
+  </div>
+</footer>
+
+<dialog id="karta" aria-labelledby="k-n"><button id="zamknij" aria-label="Zamknij">Zamknij</button><div id="k-body"></div></dialog>
+
+<dialog id="pytanie" aria-labelledby="p-n">
+  <h2 id="p-n">Zapytanie</h2>
+  <label for="p-tekst">Wiadomość, możesz ją zmienić</label>
+  <textarea id="p-tekst" rows="7"></textarea>
+  <p>Wyślij ją na adres <b data-t="email">szymon.ratajczak@rotabo.pl</b>:</p>
+  <div class="wyslij">
+    <a class="btn" id="p-gmail" target="_blank" rel="noopener">Otwórz w Gmailu</a>
+    <a class="btn" id="p-poczta">Otwórz w programie pocztowym</a>
+    <button class="btn" id="p-kopiuj">Kopiuj adres i wiadomość</button>
+  </div>
+  <p id="p-stan" role="status"></p>
+  <p>Wolisz zadzwonić? Tel. <a data-tel href="tel:+48607080701">607 080 701</a></p>
+  <button id="p-zamknij">Zamknij</button>
+</dialog>
+
+<script src="dane.js"></script>
+<script src="opisy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

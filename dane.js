@@ -1,0 +1,130 @@
+// DANE FIRMY. Zmiana w tym pliku pojawia się na całej stronie.
+const DANE = {
+  firma: "ROTABO",
+  logo: "img/logo.png",
+  osoba: "Szymon Ratajczak",
+  telefon: "607 080 701",
+  email: "szymon.ratajczak@rotabo.pl",
+  nip: "698-166-10-39"
+};
+
+// Maszyny. max = największa średnica w mm, której używa dobór na górze strony
+// (null = maszyna nie bierze udziału w doborze).
+// Dane techniczne: kapp-niles.com, stan na grudzień 2026.
+const KNM = ["Prowadnice i płyta bazowa z granitu, stabilne mimo zmian temperatury",
+  "Łożyska powietrzne, które się nie zużywają",
+  "Pneumatyczna izolacja drgań, bez osobnego fundamentu",
+  "Opatentowany system szybkiego mocowania"];
+const MASZYNY = [
+  { id:"knm2x", typ:"pomiar", nazwa:"KNM 2X", max:300, zakres:"do ⌀ 300 mm", opis:"Kompaktowa maszyna pomiarowa do małych kół, wałków i narzędzi.",
+    dane:[["Średnica przedmiotu","300 mm"],["Długość mierzona, zewnętrzna","450 mm"],["Długość mierzona, wewnętrzna","120 mm"],["Rozstaw kłów","480 mm"],["Masa przedmiotu","80 kg"]], cechy:KNM, foto:["helical"] },
+  { id:"knm4x", typ:"pomiar", nazwa:"KNM 4X", max:450, zakres:"do ⌀ 450 mm", opis:"Do detali do 500 kg i wałków do 650 mm mierzonej długości.",
+    dane:[["Średnica przedmiotu","450 mm"],["Długość mierzona, zewnętrzna","650 mm"],["Długość mierzona, wewnętrzna","400 mm"],["Rozstaw kłów","850 mm"],["Masa przedmiotu","500 kg"]], cechy:KNM, foto:["shaft"] },
+  { id:"knm6x", typ:"pomiar", nazwa:"KNM 6X", max:750, zakres:"do ⌀ 750 mm", opis:"Średnie koła i długie wałki. Przejezdna podpora ułatwia załadunek.",
+    dane:[["Średnica przedmiotu","750 mm"],["Długość mierzona, zewnętrzna","850 mm"],["Długość mierzona, wewnętrzna","400 mm"],["Rozstaw kłów","1000 mm"],["Masa przedmiotu","500 kg"]], cechy:KNM, foto:[] },
+  { id:"knm9x", typ:"pomiar", nazwa:"KNM 9X", max:1250, zakres:"do ⌀ 1250 mm", opis:"Największa w serii. Przyjmuje detale o masie do 1,5 tony.",
+    dane:[["Średnica przedmiotu","1250 mm"],["Długość mierzona, zewnętrzna","1020 mm"],["Długość mierzona, wewnętrzna","400 mm"],["Rozstaw kłów","1200 mm"],["Masa przedmiotu","1500 kg"]], cechy:KNM, foto:[] },
+  { id:"knm30x", typ:"pomiar", nazwa:"Seria KNM X", max:6000, zakres:"do ⌀ 6000 mm", opis:"Duże koła walcowe i stożkowe, wały, pierścienie łożysk. Konfiguracja pod klienta.",
+    dane:[["Średnica przedmiotu","6000 mm"],["Długość mierzona","1000–2100 mm"],["Osie","3+1 / 4+1"],["Masa przedmiotu","1500–40 000 kg"]],
+    cechy:["Praca w laboratorium albo na hali, bez osobnego fundamentu","Silnikowe ustawianie jednostki pomiarowej do średnicy detalu","Wersja stacjonarna lub stacja dokująca z przenośnym urządzeniem 3-osiowym"], foto:["ring","person"] },
+  { id:"kxtwin", typ:"szlif", nazwa:"KX TWIN", max:260, zakres:"do ⌀ 260 mm", opis:"Dwa wrzeciona: jedno szlifuje, drugie w tym czasie się ładuje. Średnie i duże serie.",
+    dane:[["Średnica wierzchołków","170 / 260 mm"],["Długość przedmiotu","770 mm"],["Moduł","0,3–4,5 / 0,3–6 mm"],["Szerokość uzębienia","320 (520) mm"],["Wychylenie głowicy szlifującej","±45°"]],
+    cechy:["Koncepcja pod komponenty napędów elektrycznych","Elastyczne połączenie z różnymi układami automatyzacji","Opcjonalne wrzeciono szybkoobrotowe HS do uzębień trudno dostępnych"], foto:["twin"] },
+  { id:"kng3p", typ:"szlif", nazwa:"KNG 3P ready", max:320, zakres:"do ⌀ 320 mm", opis:"Ekonomiczne wejście w szlifowanie kształtowe. Małe i średnie partie.",
+    dane:[["Średnica wierzchołków","320 mm"],["Długość przedmiotu","825 mm"],["Moduł","0,5–10 mm"],["Szerokość uzębienia","400 mm"],["Wychylenie głowicy szlifującej","-45° / +135°"]],
+    cechy:["Ergonomia dopasowana do ręcznego załadunku","Intuicyjne sterowanie KN grind z ekranem dotykowym","Ściernice już od średnicy 65 mm"], foto:[] },
+  { id:"kng350", typ:"szlif", nazwa:"KNG 350 flex", max:350, zakres:"do ⌀ 350 (400) mm", opis:"Od prototypu po dużą serię, uzębienia zewnętrzne i wewnętrzne.",
+    dane:[["Średnica wierzchołków","350 (400) mm"],["Długość przedmiotu","700 mm, zależnie od załadunku"],["Moduł, obwiedniowo","0,3–8 mm"],["Moduł, kształtowo","0,5–10 mm"],["Szerokość uzębienia","400 mm"],["Wychylenie głowicy szlifującej","±45°"]],
+    cechy:["Dwustronnie podparte wrzeciono do dużych ściernic ślimakowych","Cyfrowe wsparcie przezbrajania","Załadunek od ręcznego po pełną automatyzację"], foto:["grind","conveyor"] },
+  { id:"kx500", typ:"szlif", nazwa:"KX 500 FLEX", max:500, zakres:"do ⌀ 500 mm", opis:"Łączy różne metody szlifowania na jednej maszynie.",
+    dane:[["Średnica wierzchołków","500 mm"],["Długość przedmiotu","1000 mm"],["Moduł, obwiedniowo","0,3–8 mm"],["Moduł, kształtowo","0,3–12 mm"],["Szerokość uzębienia","520 mm"],["Wychylenie głowicy szlifującej","±45°"]],
+    cechy:["Uzębienia i profile specjalne","Ściernice wymagające obciągania oraz CBN bez obciągania","Od prototypu do produkcji seryjnej"], foto:[] },
+  { id:"ze", typ:"szlif", nazwa:"Seria ZE", max:1200, zakres:"do ⌀ 1200 mm", opis:"Szlifowanie kształtowe pojedynczych sztuk i małych serii przy małej powierzchni zabudowy.",
+    dane:[["Modele","ZE 400 / 630 / 800 / 1000 / 1200"],["Średnica wierzchołków","400–1200 mm"],["Długość przedmiotu","1100 mm"],["Moduł","0,5–20 (25) mm"],["Szerokość uzębienia","400 / 600 mm"],["Wychylenie głowicy szlifującej","-45° / +120°"]],
+    cechy:["Uzębienia zewnętrzne, wewnętrzne i profile specjalne","Wbudowany układ pomiarowy","Dobry dostęp i obsługa z poziomu hali"], foto:[] },
+  { id:"kngmaster", typ:"szlif", nazwa:"KNG master", max:1250, zakres:"do ⌀ 1250 mm", opis:"Najwyższa jakość już od pierwszej sztuki.",
+    dane:[["Modele","KNG 8P / 10P / 12P"],["Średnica wierzchołków","800 / 1000 / 1250 mm"],["Długość przedmiotu","1545 mm"],["Moduł","0,5–35 mm"],["Szerokość uzębienia","750 / 1000 / 1000 mm"],["Wychylenie głowicy szlifującej","-45° / +120°"]],
+    cechy:["Opcjonalna hydrostatyka stołu obrotowego","Sztywne łoże, montaż bez kotwienia w posadzce","Szerokie prowadnice i duża moc napędu"], foto:["master"] },
+  { id:"zp", typ:"szlif", nazwa:"Seria ZP", max:8000, zakres:"do ⌀ 8000 mm", opis:"Największe koła zębate i najwyższe dokładności podziałki.",
+    dane:[["Modele","ZP 10–16 / 20–24 / 30–80"],["Średnica wierzchołków","1000–8000 mm"],["Długość przedmiotu","1700 (2050) mm, większe na zapytanie"],["Moduł","do 40 / 40 / 50 mm"],["Szerokość uzębienia","do 2000 mm"],["Wychylenie głowicy szlifującej","-45° / +120°"]],
+    cechy:["Hydrostatyczne łożyska i prowadnice","Interpolacja w 5 osiach","Opcjonalne wrzeciona do małych ściernic"], foto:[] },
+  { id:"rx", typ:"szlif", nazwa:"RX 55 / 59", max:null, zakres:"wirniki do ⌀ 320 (400) mm", opis:"Wirniki śrubowe z żeliwa lub stali, zgrubnie i na gotowo w jednym zamocowaniu.",
+    dane:[["Modele","RX 55 / 59"],["Średnica zewnętrzna","320 / 320 (400) mm"],["Długość przedmiotu","1200 / 1650 mm"],["Długość profilu","550 / 850 mm"],["Głębokość profilu","80 mm"]],
+    cechy:["Pomiar wbudowany w maszynę","Moc napędu ściernicy do 46 kW","Obróbka zgrubna i wykończeniowa w jednym zamocowaniu"], foto:[] }
+];
+
+const SKRET45 = ["Wychylenie głowicy szlifującej","±45°"], SKRET120 = ["Wychylenie głowicy szlifującej","-45° / +120°"];
+MASZYNY.push(
+  { id:"kng5p", nazwa:"KNG 5P expert", zakres:"do ⌀ 500 (600) mm", opis:"Najnowsza szlifierka kształtowa: zwarta budowa i szybkie przezbrajanie.",
+    dane:[["Średnica wierzchołków","500 (600) mm"],["Długość przedmiotu","1500 mm"],["Moduł","0,5–25 mm"],["Szerokość uzębienia","675 mm"],["Wychylenie głowicy szlifującej","-45° / +135°"]],
+    cechy:["Ściernice od 60 do 350 mm przy minimalnym przezbrajaniu","Szlifowanie z interpolacją w 5 osiach, niemal bez skręcenia boku zęba","Odchylany konik i łatwa wymiana obciągacza"], foto:[] },
+  { id:"kng350core", nazwa:"KNG 350 core", zakres:"do ⌀ 350 mm", opis:"Uzębienia zewnętrzne, od małej do dużej serii.",
+    dane:[["Średnica wierzchołków","350 mm"],["Długość przedmiotu","700 mm, zależnie od załadunku"],["Moduł","0,3–6 mm"],["Szerokość uzębienia","400 mm"],SKRET45],
+    cechy:["Mała powierzchnia zabudowy","Wbudowany załadunek skraca czasy pomocnicze","Obciągane ściernice o wysokich prędkościach skrawania"], foto:[] },
+  { id:"kng350hs", nazwa:"KNG 350 flex HS", zakres:"do ⌀ 350 mm", opis:"Wrzeciono 25 000 obr./min do uzębień, do których trudno dojść ściernicą.",
+    dane:[["Średnica wierzchołków","350 mm"],["Długość przedmiotu","700 mm, zależnie od załadunku"],["Moduł, obwiedniowo","0,3–6 mm"],["Moduł, kształtowo","0,3–8 mm"],["Szerokość uzębienia","400 mm"],SKRET45],
+    cechy:["Narzędzia już od ⌀ 55 mm (obwiedniowo) i 20 mm (kształtowo)","Załadunek ręczny, kompaktowa automatyka lub robot","Wysoka jakość także przy małych ściernicach"], foto:[] },
+  { id:"kx300p", nazwa:"KX 300 P", zakres:"do ⌀ 350 mm", opis:"Elastyczne centrum do różnych narzędzi i metod szlifowania.",
+    dane:[["Średnica wierzchołków","350 mm"],["Długość przedmiotu","800 mm, zależnie od załadunku"],["Moduł, obwiedniowo","0,3–8 mm"],["Moduł, kształtowo","0,3–10 mm"],["Szerokość uzębienia","320 mm"],SKRET45],
+    cechy:["Załadunek ręczny, interfejs automatyki lub wbudowany ładowacz","Bezpośredni napęd wrzeciona narzędzia i detalu","Ściernice kształtowe już od ⌀ 25 mm"], foto:[] },
+  { id:"kxdyn", nazwa:"KX DYNAMIC", zakres:"do ⌀ 260 mm", opis:"Duże serie: załadunek równolegle do szlifowania.",
+    dane:[["Modele","KX 100 / 260 DYNAMIC"],["Średnica wierzchołków","125 / 260 mm"],["Długość przedmiotu","150 mm"],["Moduł","0,3–4,5 / 0,3–6 mm"],["Szerokość uzębienia","80 / 100 mm"],["Wychylenie głowicy szlifującej","±35° / ±45°"]],
+    cechy:["Najkrótsze czasy wymiany dzięki pobieraniu pick-up","Automatyczna wymiana mocowania detalu","Wydzielanie sztuk do kontroli i wadliwych"], foto:[] },
+  { id:"vx", nazwa:"Seria VX", zakres:"do ⌀ 630 mm", opis:"Złożone detale i najwyższe wymagania jakościowe.",
+    dane:[["Modele","VX 55 / 59"],["Średnica wierzchołków","500 / 630 mm"],["Długość przedmiotu","1100 / 1650 mm"],["Moduł","0,3–16 mm"],["Droga posuwu","700 / 1020 mm"],["Wychylenie głowicy szlifującej","±90°"]],
+    cechy:["Dwa wrzeciona: zgrubnie i na gotowo w jednym zamocowaniu","Automatyczny cykl szlifowanie, pomiar, szlifowanie","Prototypy i małe serie"], foto:[] },
+  { id:"rx120", nazwa:"RX 120", zakres:"wirniki do ⌀ 120 mm", opis:"Wirniki śrubowe, obróbka zgrubna metodą obwiedniową.",
+    dane:[["Średnica zewnętrzna","120 mm"],["Długość przedmiotu","425 mm"],["Długość profilu","220 mm"],["Szerokość profilu","80 mm"],["Głębokość profilu","30 mm"]],
+    cechy:["Czas szlifowania krótszy nawet o 40% względem dotychczasowych maszyn","Zwarta automatyka ze stacją gratowania","Obróbka zgrubna i wykończeniowa w jednym zamocowaniu"], foto:[] },
+  { id:"zpb", nazwa:"ZP B", zakres:"do ⌀ 3000 mm", opis:"Uzębienie, otwór i czoło w jednym zamocowaniu.",
+    dane:[["Modele","ZP B 10–30"],["Średnica wierzchołków","1000–3000 mm"],["Długość przedmiotu","1700 (2050) mm"],["Moduł","do 40 (50) mm"],["Szerokość uzębienia","1000–2000 mm"],SKRET120],
+    cechy:["Szlifowanie uzębień zewnętrznych i powierzchni bazowych","Dodatkowe wrzeciono do wałków i otworów","Krótsze przezbrajanie i lepsza jakość detalu"], foto:[] },
+  { id:"zpi", nazwa:"ZPI", zakres:"do ⌀ 4000 mm", opis:"Uzębienia wewnętrzne o dużym module, głównie dla energetyki wiatrowej.",
+    dane:[["Modele","ZPI 30 / 40"],["Średnica przedmiotu","3000 / 4000 mm"],["Średnica stóp","2500 / 3000 mm"],["Moduł","do 40 (45) / 45 mm"],["Szerokość uzębienia","1000 mm"],["Wychylenie głowicy szlifującej","±35°"]],
+    cechy:["Kompensacja bicia","Głowica z dwuwrzecionowym obciągaczem","Pomiar wbudowany w głowicę szlifującą"], foto:[] },
+  { id:"zpei", nazwa:"ZP E/I", zakres:"do ⌀ 4000 mm", opis:"Dwa niezależne stojaki szlifierskie na jednym stole obrotowym.",
+    dane:[["Modele","ZP E/I 30 / 40"],["Średnica wierzchołków","3000 / 4000 mm"],["Moduł","do 50 mm"],["Szerokość uzębienia","1000 (1500 / 2000) mm"],SKRET120],
+    cechy:["Przejście z uzębień zewnętrznych na wewnętrzne bez przezbrajania","Mniej miejsca i jedna instalacja pomocnicza"], foto:[] },
+  { id:"zpie", nazwa:"ZP I/E", zakres:"do ⌀ 4000 mm", opis:"Ramię szlifierskie obracane o 180°, do uzębień wewnętrznych i zewnętrznych.",
+    dane:[["Modele","ZP I/E 30 / 40"],["Średnica wierzchołków","3000 / 4000 mm"],["Moduł","do 50 mm"],["Szerokość uzębienia","1000 (1500 / 2000) mm"],SKRET120],
+    cechy:["Przezbrojenie w niecałą godzinę","Duże moduły, wewnątrz i na zewnątrz"], foto:[] },
+  { id:"hgs", nazwa:"HGS", zakres:"detale do ⌀ 70 mm", opis:"Szybkie szlifowanie rowków w hartowanych wirnikach pomp łopatkowych.",
+    dane:[["Średnica przedmiotu","70 mm"],["Długość pakietu","160 mm"],["Szerokość rowka","0,5–2,5 mm"],["Głębokość rowka","15 mm"],["Prędkość skrawania","280 m/s"]],
+    cechy:["Ściernice kształtowe CBN niewymagające obciągania","Mocowanie pakietowe i automatyczny załadunek"], foto:[] },
+  { id:"gas52", nazwa:"GAS 52", zakres:"gwinty zewnętrzne", opis:"Gwinty zewnętrzne i podobne profile, także prototypy.",
+    dane:[["Obróbka","gwinty zewnętrzne i podobne profile"],["Narzędzia","ściernice wymagające obciągania oraz CBN bez obciągania"]], cechy:["Produkcja prototypowa"], foto:[] },
+  { id:"gis42", nazwa:"GIS 42", zakres:"gwinty wewnętrzne", opis:"Wewnętrzne gwinty kulowe i podobne profile.",
+    dane:[["Obróbka","wewnętrzne gwinty kulowe"],["Narzędzia","ściernice CBN, zgrubna i wykończeniowa"]], cechy:["Produkcja prototypowa"], foto:[] }
+);
+const GRUPY = [
+  { id:"obwiedniowe", nazwa:"Szlifierki obwiedniowe", ids:["kng350","kng350hs","kng350core","kxtwin","kxdyn","kx300p","kx500","rx120"] },
+  { id:"ksztaltowe", nazwa:"Szlifierki kształtowe", ids:["kng5p","kng3p","kngmaster","ze","zp","vx","rx"] },
+  { id:"specjalne", nazwa:"Maszyny specjalne", ids:["zpb","zpi","zpei","zpie","hgs","gas52","gis42"] },
+  { id:"pomiar", nazwa:"Maszyny pomiarowe", ids:["knm2x","knm4x","knm6x","knm9x","knm30x"] }
+];
+// Detal -> zastosowanie -> pasujące maszyny (wg wyszukiwarki na kapp-niles.com)
+const DETALE = [
+  ["zahnrad","Koło zębate","Usługi obróbcze","kng5p kng3p kng350 kng350hs kng350core kxtwin kx500 kx300p kngmaster ze"],
+  ["planetenrad","Koło obiegowe","Energetyka wiatrowa","kng5p kng3p kngmaster ze zp"],
+  ["e-getriebewelle","Wałek e-przekładni","Napędy elektryczne","kng350hs kxtwin"],
+  ["kurvenscheibe","Koło cykloidalne","Robotyka","kng5p kng350 kng350core kxtwin kx500 kx300p ze vx"],
+  ["antriebswelle","Wał napędowy","Napęd śmigłowca","kng350hs kx500 vx"],
+  ["schraubenrotor","Wirnik śrubowy","Sprężarki","rx120 rx"],
+  ["achsantriebsrad","Koło przekładni głównej","Samochody osobowe","kng350 kng350hs kng350core kxdyn kxtwin kx500 kx300p"],
+  ["getriebewelle","Wałek przekładni","Samochody osobowe","kng5p kng3p kng350 kng350hs kng350core kxtwin kx500 kx300p"],
+  ["schalt-gangrad","Koło biegu","Samochody osobowe","kng3p kng350 kng350hs kng350core kxdyn kxtwin kx500 kx300p"],
+  ["zwischenwelle","Wałek pośredni","E-samochody","kng350 kng350hs kng350core kxtwin kx500 kx300p"],
+  ["doppelrad","Koło podwójne","Samochody ciężarowe","kng350 kng350hs kng350core kxdyn kxtwin kx500 kx300p"],
+  ["hohlrad","Koło o uzębieniu wewnętrznym","Samochody ciężarowe","kng5p kng350 kx500 ze vx"],
+  ["antriebsrad","Koło napędowe","Kolej","kng5p kng3p kngmaster ze"],
+  ["ritzelwelle","Wałek zębaty","Energetyka wiatrowa","kng5p kng3p kng350 kngmaster ze zp"],
+  ["getriebeschnecke","Ślimak","Przekładnie przemysłowe","kng5p ze vx gas52"],
+  ["doppelschraegverzahnte-welle","Wałek z uzębieniem daszkowym","Statki","kng5p kngmaster ze zp"],
+  ["23","Wałek napędowy","Górnictwo","kng5p kngmaster ze zp"],
+  ["fluegelzellenrotor","Wirnik pompy łopatkowej","Pompy wysokociśnieniowe","hgs"],
+  ["drehkolben","Tłok obrotowy","Dmuchawy","rx120 rx"],
+  ["dreifachritzel","Zębnik potrójny","Obudowa klapy sterującej","kng350hs vx"],
+  ["kugelinnengewinde","Nakrętka kulowa","Układ kierowniczy","gis42"],
+  ["zahnsegment","Segment zębaty","Obudowa klapy sterującej","kngmaster zp"]
+].map(([img,nazwa,uzycie,m]) => ({ img, nazwa, uzycie, m:m.split(" ") }));
+// Narzędzia, technologie, rozwiązania cyfrowe i branże są w pliku opisy.js
