@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cztery układy strony ROTABO</title>
+<link rel="stylesheet" href="uklad.css">
+<style>
+.por{display:grid;grid-template-columns:1fr 1fr;gap:56px 40px;margin:36px 0 80px}
+.por h2{margin:18px 0 6px}.por p{margin-bottom:12px}.por ol{margin:0 0 18px;padding-left:24px}
+.mini{position:relative;display:block;aspect-ratio:1280/800;overflow:hidden;border:1px solid #a9a9a9;container-type:inline-size}
+.mini:hover{border-color:var(--red)}
+.mini iframe{width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none;position:absolute;left:0;top:0}
+@media(max-width:800px){.por{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="in" style="padding-top:44px">
+<h1>Cztery układy strony ROTABO</h1>
+<p class="wstep">Treść jest ta sama, różni się kolejność i sposób szukania. Każdy układ można przeklikać, a przełącznik na dole ekranu pokazuje tę samą podstronę w innym układzie.</p>
+<div class="por">
+<section><a class="mini" href="a/index.html" aria-label="Otwórz układ A"><iframe src="a/index.html" tabindex="-1" title="Podgląd układu A"></iframe></a>
+<h2>A. Najpierw firma (polecany)</h2><p>Klasyczna strona firmowa. Dobra dla kogoś, kto nie zna ROTABO.</p>
+<ol><li>Kto to jest i co sprzedaje</li><li>Osoba i telefon</li><li>Sześć działów oferty</li><li>Dobór maszyny i branże</li></ol><a class="btn pelny" href="a/index.html">Otwórz układ A</a></section>
+<section><a class="mini" href="b/index.html" aria-label="Otwórz układ B"><iframe src="b/index.html" tabindex="-1" title="Podgląd układu B"></iframe></a>
+<h2>B. Najpierw zadanie klienta</h2><p>Dla kogoś, kto wie, co chce obrabiać, ale nie zna modeli.</p>
+<ol><li>Pytanie „Co chcesz zrobić?” i sześć odpowiedzi</li><li>Wybór detalu</li><li>Wybór branży</li></ol><a class="btn pelny" href="b/index.html">Otwórz układ B</a></section>
+<section><a class="mini" href="c/index.html" aria-label="Otwórz układ C"><iframe src="c/index.html" tabindex="-1" title="Podgląd układu C"></iframe></a>
+<h2>C. Katalog z wyszukiwarką</h2><p>Dla technologa, który szuka konkretnej maszyny i porównuje parametry.</p>
+<ol><li>Wyszukiwarka</li><li>Spis działów stale po lewej</li><li>Wszystkie modele w jednej liście z zakresem pracy</li></ol><a class="btn pelny" href="c/index.html">Otwórz układ C</a></section>
+<section><a class="mini" href="d/index.html" aria-label="Otwórz układ D"><iframe src="d/index.html" tabindex="-1" title="Podgląd układu D"></iframe></a>
+<h2>D. Cztery wejścia</h2><p>Najkrótsza strona główna: wszystko mieści się na jednym ekranie komputera.</p>
+<ol><li>Jedno zdanie o firmie</li><li>Szlifierki, maszyny pomiarowe, narzędzia, modernizacja</li><li>Reszta dopiero na podstronach</li></ol><a class="btn pelny" href="d/index.html">Otwórz układ D</a></section>
+<section><a class="mini" href="../index.html" aria-label="Otwórz poprzednią wersję"><iframe src="../index.html" tabindex="-1" title="Podgląd poprzedniej wersji"></iframe></a>
+<h2>Poprzednia wersja</h2><p>Wszystko na jednej stronie, a opisy otwierają się w oknach. Do porównania.</p><a class="btn" href="../index.html">Otwórz poprzednią wersję</a></section>
+</div>
+</main>
+<script>
+const skala = () => document.querySelectorAll(".mini").forEach(m => m.firstElementChild.style.transform = `scale(${m.clientWidth / 1280})`);
+addEventListener("resize", skala); skala();
+</script>
+</body>
+</html>
